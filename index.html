@@ -1,0 +1,2946 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=a4f070e4-ab3e-47e5-9f10-90507d34f9ed
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bråk och decimalform – Repetition</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & CHROMEBOOK VIEWPORT OPTIMIZATION (1366x768, ZERO SCROLL)
+       ========================================================================== */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-muted: #e2e8f0;
+      --border-light: #cbd5e1;
+      --border-subtle: #e2e8f0;
+
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+
+      --indigo-700: #4338ca;
+      --indigo-600: #4f46e5;
+      --indigo-800: #3730a3;
+      --indigo-soft: #eef2ff;
+      --indigo-border: #c7d2fe;
+
+      --emerald-600: #059669;
+      --emerald-700: #047857;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #6ee7b7;
+      --emerald-text: #064e3b;
+
+      --rose-600: #e11d48;
+      --rose-bg: #fff1f2;
+      --rose-border: #fda4af;
+      --rose-text: #881337;
+
+      --amber-600: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+      --amber-text: #92400e;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 10px 24px -4px rgba(15, 23, 42, 0.09);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-full: 9999px;
+
+      --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-page);
+      color: var(--slate-900);
+      line-height: 1.4;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       STRICT VERTICAL FRACTION FORMATTING ("BRÅKFORM")
+       Numerator always stacked directly above horizontal bar above denominator
+       ========================================================================== */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.04;
+      margin: 0 0.15em;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+
+    .frac-num {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 0 0.2em 0.08em;
+      border-bottom: 2px solid currentColor;
+    }
+
+    .frac-den {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 0.08em 0.2em 0;
+    }
+
+    .frac-lg {
+      font-size: 1.85rem;
+      margin: 0 0.22em;
+    }
+
+    .frac-lg .frac-num {
+      border-bottom-width: 2.5px;
+      padding: 0 0.28em 0.1em;
+    }
+
+    .frac-lg .frac-den {
+      padding: 0.1em 0.28em 0;
+    }
+
+    .frac-md {
+      font-size: 1.25rem;
+    }
+
+    .frac-md .frac-num {
+      border-bottom-width: 2px;
+    }
+
+    .frac-sm {
+      font-size: 0.95em;
+      font-weight: 700;
+    }
+
+    .frac-sm .frac-num {
+      border-bottom-width: 1.6px;
+      padding: 0 0.16em 0.05em;
+    }
+
+    .frac-sm .frac-den {
+      padding: 0.05em 0.16em 0;
+    }
+
+    .mixed {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      gap: 0.12em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mixed-whole {
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .mixed-lg .mixed-whole {
+      font-size: 1.95rem;
+    }
+
+    /* ==========================================================================
+       APP SHELL & SINGLE COMPACT PURPLE TOP BAR (~52px HEIGHT)
+       ========================================================================== */
+    .app-container {
+      width: 100%;
+      max-width: 1220px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .top-bar {
+      background: linear-gradient(135deg, var(--indigo-800) 0%, var(--indigo-700) 100%);
+      color: #ffffff;
+      height: 52px;
+      padding: 0 14px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .app-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .stepper-nav {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      justify-content: flex-end;
+      flex-wrap: nowrap;
+    }
+
+    .phase-tab {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.28);
+      border-radius: var(--radius-full);
+      padding: 4px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: #f8fafc;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .phase-tab:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.25);
+      border-color: rgba(255, 255, 255, 0.65);
+      color: #ffffff;
+    }
+
+    .phase-tab:disabled {
+      opacity: 0.56;
+      cursor: not-allowed;
+    }
+
+    .phase-tab.active {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: var(--indigo-700);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+    }
+
+    .phase-tab.completed:not(.active) {
+      background: rgba(5, 150, 105, 0.42);
+      border-color: var(--emerald-border);
+      color: #ffffff;
+    }
+
+    .tab-score-badge {
+      background: rgba(15, 23, 42, 0.24);
+      padding: 1px 6px;
+      border-radius: var(--radius-full);
+      font-size: 0.7rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .phase-tab.active .tab-score-badge {
+      background: var(--indigo-soft);
+      color: var(--indigo-700);
+    }
+
+    /* ==========================================================================
+       MAIN WORKSPACE CARD (COMPACT FOR 1366x768 CHROMEBOOK)
+       ========================================================================== */
+    .main-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: 15px 24px;
+      width: 100%;
+    }
+
+    .phase-subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 10px;
+    }
+
+    .phase-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .phase-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .tier-badge {
+      background: var(--indigo-soft);
+      border: 1px solid var(--indigo-border);
+      color: var(--indigo-700);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: var(--radius-full);
+    }
+
+    .score-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--slate-800);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .score-pips {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .pip {
+      width: 12px;
+      height: 6px;
+      border-radius: var(--radius-full);
+      background: var(--bg-muted);
+      transition: background-color 0.2s ease;
+    }
+
+    .pip.filled {
+      background: var(--emerald-600);
+    }
+
+    .question-prompt {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       PHASE 1: TWO-COLUMN LAYOUT (DIAGRAM LEFT, QUESTION & INPUT RIGHT)
+       ========================================================================== */
+    .two-col-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 2rem;
+      padding: 4px 0;
+    }
+
+    .diagram-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      min-height: 256px;
+    }
+
+    .interaction-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .interaction-col .question-prompt {
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .interaction-col .feedback-panel {
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       STACKED FRACTION INPUTS & EQUATION ROWS
+       ========================================================================== */
+    .math-equation-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 4px 0;
+    }
+
+    .equals-sign {
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--slate-800);
+      user-select: none;
+    }
+
+    .mixed-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-subtle);
+      padding: 9px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-subtle);
+    }
+
+    .frac-input-stack {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .frac-input-bar {
+      width: 100%;
+      min-width: 4.3rem;
+      height: 3px;
+      background-color: var(--slate-900);
+      border-radius: 2px;
+    }
+
+    .num-input {
+      width: 4.4rem;
+      height: 2.5rem;
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 700;
+      font-family: var(--font-sans);
+      font-variant-numeric: tabular-nums;
+      color: var(--slate-900);
+      background: #ffffff;
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .num-input:focus {
+      outline: none;
+      border-color: var(--indigo-600);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+    }
+
+    .num-input:disabled {
+      background-color: var(--bg-subtle);
+      color: var(--slate-600);
+      cursor: not-allowed;
+    }
+
+    .whole-input {
+      width: 3.9rem;
+      height: 3.1rem;
+      font-size: 1.55rem;
+    }
+
+    .decimal-input {
+      width: 7.8rem;
+      height: 2.95rem;
+      font-size: 1.5rem;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+
+    .input-hint-label {
+      font-size: 0.67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-500);
+      line-height: 1;
+    }
+
+    /* ==========================================================================
+       PHASE 2: SINGLE-ROW SYMBOLIC CHOICES (ASCENDING ORDER)
+       ========================================================================== */
+    .featured-fraction-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 28px;
+      margin: 0 auto 16px;
+      width: fit-content;
+      min-width: 140px;
+    }
+
+    .mc-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .mc-btn {
+      background: #ffffff;
+      border: 2px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 12px 10px;
+      font-family: inherit;
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 4px;
+      min-height: 74px;
+      transition: all 0.14s ease;
+      box-shadow: var(--shadow-sm);
+      white-space: nowrap;
+    }
+
+    .mc-btn:hover:not(:disabled) {
+      border-color: var(--indigo-600);
+      background: var(--indigo-soft);
+      transform: translateY(-1px);
+    }
+
+    .mc-btn:disabled {
+      cursor: default;
+    }
+
+    .mc-btn.correct-choice {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-600);
+      color: var(--emerald-text);
+    }
+
+    .mc-btn.wrong-choice {
+      background: var(--rose-bg);
+      border-color: var(--rose-600);
+      color: var(--rose-text);
+    }
+
+    /* ==========================================================================
+       PHASE 5: ORDERING UI ("Minst" -> "Störst")
+       ========================================================================== */
+    .ordering-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .ordering-sub-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-600);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .order-slot {
+      background: var(--bg-subtle);
+      border: 2px dashed var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 6px 8px;
+      min-height: 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .order-slot.filled {
+      background: #ffffff;
+      border: 2px solid var(--indigo-600);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .order-slot.filled:hover:not(.locked) {
+      background: var(--rose-bg);
+      border-color: var(--rose-600);
+    }
+
+    .slot-caption {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--slate-500);
+    }
+
+    .order-slot.filled .slot-caption {
+      color: var(--indigo-700);
+    }
+
+    .slot-value {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--slate-900);
+    }
+
+    .slot-placeholder {
+      font-size: 1.15rem;
+      color: var(--border-light);
+      font-weight: 700;
+    }
+
+    .pool-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 10px 14px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .pool-card {
+      background: #ffffff;
+      border: 2px solid var(--slate-800);
+      border-radius: var(--radius-md);
+      min-width: 72px;
+      height: 66px;
+      padding: 4px 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--slate-900);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .pool-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: var(--indigo-soft);
+      border-color: var(--indigo-600);
+    }
+
+    .pool-card.used {
+      opacity: 0.25;
+      pointer-events: none;
+      border-style: dashed;
+    }
+
+    /* ==========================================================================
+       PHASE 3 & PHASE 4: AMBER HJÄLPMEDEL BOXES (ON-DEMAND OR ON-MISTAKE)
+       ========================================================================== */
+    .help-aid-box {
+      margin: 8px auto 0;
+      padding: 7px 14px;
+      background: var(--amber-bg);
+      border: 1.5px solid var(--amber-border);
+      border-radius: var(--radius-md);
+    }
+
+    .help-aid-box.phase3-aid {
+      max-width: 500px;
+      text-align: center;
+    }
+
+    .help-aid-box.phase4-aid {
+      max-width: 720px;
+    }
+
+    .help-aid-header {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--amber-text);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .help-aid-caption {
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--amber-text);
+      margin-top: 3px;
+    }
+
+    /* ==========================================================================
+       BUTTONS & FEEDBACK BANNERS
+       ========================================================================== */
+    .action-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-top: 9px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background-color 0.14s ease, transform 0.1s ease, border-color 0.14s ease;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--indigo-700);
+      color: #ffffff;
+      box-shadow: 0 2px 5px rgba(67, 56, 202, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--indigo-800);
+    }
+
+    .btn-secondary {
+      background: var(--bg-muted);
+      color: var(--slate-800);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #cbd5e1;
+    }
+
+    .btn-help {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1.5px solid var(--amber-border);
+    }
+
+    .btn-help:hover:not(:disabled) {
+      background: #fef3c7;
+      border-color: var(--amber-600);
+    }
+
+    .btn-help.active-help {
+      background: #fde68a;
+      border-color: var(--amber-600);
+    }
+
+    .btn-success {
+      background: var(--emerald-600);
+      color: #ffffff;
+      box-shadow: 0 2px 5px rgba(5, 150, 105, 0.25);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: var(--emerald-700);
+    }
+
+    .feedback-panel {
+      margin-top: 9px;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .feedback-panel.success {
+      background: var(--emerald-bg);
+      border-color: var(--emerald-border);
+      color: var(--emerald-text);
+    }
+
+    .feedback-panel.error {
+      background: var(--rose-bg);
+      border-color: var(--rose-border);
+      color: var(--rose-text);
+    }
+
+    .feedback-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.93rem;
+    }
+
+    .points-delta {
+      padding: 2px 9px;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .feedback-panel.success .points-delta {
+      background: #d1fae5;
+      color: var(--emerald-text);
+      border: 1px solid var(--emerald-border);
+    }
+
+    .feedback-panel.error .points-delta {
+      background: #ffe4e6;
+      color: var(--rose-text);
+      border: 1px solid var(--rose-border);
+    }
+
+    .feedback-body {
+      font-size: 0.89rem;
+      line-height: 1.42;
+    }
+
+    .inline-error-msg {
+      color: var(--rose-600);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    /* ==========================================================================
+       2-MINUTE TEACHER HELP LOCK OVERLAY (> 3 CONSECUTIVE WRONG)
+       ========================================================================== */
+    .lock-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.84);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 120;
+    }
+
+    .lock-overlay.open {
+      display: flex;
+    }
+
+    .lock-card {
+      background: #ffffff;
+      border: 2.5px solid var(--amber-600);
+      border-radius: var(--radius-lg);
+      max-width: 480px;
+      width: 100%;
+      padding: 28px 26px;
+      text-align: center;
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .lock-icon {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--amber-bg);
+      border: 2px solid var(--amber-border);
+      color: var(--amber-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+    }
+
+    .lock-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .lock-text {
+      font-size: 0.96rem;
+      color: var(--slate-600);
+      line-height: 1.5;
+    }
+
+    .lock-timer-box {
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 10px 24px;
+      font-size: 1.85rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--indigo-700);
+      letter-spacing: 0.04em;
+    }
+
+    .lock-teacher-bar {
+      margin-top: 6px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--slate-500);
+    }
+
+    .btn-teacher-unlock {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      color: var(--slate-800);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .btn-teacher-unlock:hover {
+      background: var(--indigo-soft);
+      border-color: var(--indigo-600);
+      color: var(--indigo-700);
+    }
+
+    /* ==========================================================================
+       FINAL CELEBRATION SCREEN
+       ========================================================================== */
+    .completion-screen {
+      text-align: center;
+      padding: 8px 6px;
+    }
+
+    .trophy-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--emerald-bg);
+      color: var(--emerald-600);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 8px;
+      border: 2px solid var(--emerald-border);
+    }
+
+    .completion-screen h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      margin-bottom: 4px;
+    }
+
+    .completion-screen p {
+      color: var(--slate-600);
+      font-size: 0.92rem;
+      max-width: 540px;
+      margin: 0 auto 12px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 520px;
+      margin: 0 auto 12px;
+    }
+
+    .stat-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 8px 6px;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--indigo-700);
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--slate-600);
+    }
+
+    .mastered-list {
+      list-style: none;
+      max-width: 520px;
+      margin: 0 auto 14px;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 5px;
+    }
+
+    .mastered-list li {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald-text);
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       DISCREET TEACHER MODE PILL
+       ========================================================================== */
+    .teacher-badge {
+      position: fixed;
+      bottom: 8px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.92);
+      color: #f8fafc;
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-md);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .teacher-badge.visible {
+      display: inline-flex;
+    }
+
+    .teacher-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #818cf8;
+    }
+
+    @media (max-width: 960px) {
+      .top-bar {
+        height: auto;
+        padding: 8px 12px;
+        flex-wrap: wrap;
+      }
+      .two-col-layout {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+      .mc-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .slots-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Single Compact Purple Top Header Bar (~52px) -->
+    <header class="top-bar">
+      <div class="app-title">Bråk och decimalform – Repetition</div>
+      <nav class="stepper-nav" id="stepperNav" aria-label="Faser i övningen"></nav>
+    </header>
+
+    <!-- Compact Main Workspace Card -->
+    <main class="main-card" id="mainCard"></main>
+  </div>
+
+  <!-- 2-Minute Lock Overlay (> 3 consecutive mistakes) -->
+  <div class="lock-overlay" id="lockOverlay" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+    <div class="lock-card">
+      <div class="lock-icon" aria-hidden="true">✋</div>
+      <h2 class="lock-title" id="lockTitle">Skärmen är låst i 2 minuter</h2>
+      <p class="lock-text">
+        Du har svarat fel <strong>mer än tre gånger i rad</strong>. Räck upp handen och be din lärare om hjälp att gå igenom uppgiften innan du fortsätter!
+      </p>
+      <div class="lock-timer-box" id="lockTimerDisplay" aria-live="off">02:00</div>
+      <div class="lock-teacher-bar">
+        <span>Lärare: tryck <strong>Shift + L</strong></span>
+        <button type="button" class="btn-teacher-unlock" id="teacherUnlockBtn">Lås upp (Lärare)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Discreet indicator when teacher unlock mode is active -->
+  <div class="teacher-badge" id="teacherBadge" aria-live="polite">
+    <span class="teacher-dot"></span>
+    <span>Lärarläge: Alla faser upplåsta</span>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const TARGET_SCORE = 5;
+      const LOCK_CONSECUTIVE_LIMIT = 3; // Locks when consecutiveMistakes > 3 (i.e. >= 4)
+      const LOCK_DURATION_MS = 2 * 60 * 1000; // 2 minutes
+
+      /* ========================================================================
+         1. STRICT VERTICAL FRACTION HELPERS ("BRÅKFORM")
+         ======================================================================== */
+      function renderFrac(num, den, sizeClass = "frac-sm") {
+        return `<span class="frac ${sizeClass}" aria-label="${num} genom ${den}"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+      }
+
+      function renderMixed(whole, num, den, sizeClass = "frac-sm") {
+        const wrapClass = sizeClass === "frac-lg" ? "mixed mixed-lg" : "mixed";
+        return `<span class="${wrapClass}" aria-label="${whole} hela och ${num} genom ${den}"><span class="mixed-whole">${whole}</span>${renderFrac(num, den, sizeClass)}</span>`;
+      }
+
+      function gcd(a, b) {
+        a = Math.abs(a);
+        b = Math.abs(b);
+        while (b !== 0) {
+          const t = b;
+          b = a % b;
+          a = t;
+        }
+        return a || 1;
+      }
+
+      function formatSwedishDecimal(val) {
+        const rounded = Math.round(val * 10000) / 10000;
+        return String(rounded).replace(".", ",");
+      }
+
+      function randInt(min, max) {
+        return Math.floor(Math.random() * (max - min + 1)) + min;
+      }
+
+      function pickRandom(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      function shuffleArray(arr) {
+        const copy = [...arr];
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      /* ========================================================================
+         2. PHASE METADATA & DYNAMIC QUESTION GENERATORS
+         Phase order:
+           0 -> 1. Andel (Two-column layout: diagram left, question right)
+           1 -> 2. Jämför (Progression: even den -> odd den)
+           2 -> 3. Blandad (Progression: 1 whole to_mixed -> 2-3 wholes + reverse to_improper; on-demand & on-mistake visual aid)
+           3 -> 4. Decimal (Progression: halves/fifths/tenths -> fourths/mixed -> hundredths; on-demand & on-mistake visual aid)
+           4 -> 5. Ordna (Progression: same_den -> same_num -> mixed_bench)
+         ======================================================================== */
+      const PHASE_META = [
+        {
+          id: 0,
+          shortName: "1. Andel",
+          fullTitle: "Fas 1: Andel av figur",
+          subtypes: ["circle", "bar", "grid"]
+        },
+        {
+          id: 1,
+          shortName: "2. Jämför",
+          fullTitle: "Fas 2: Jämför med en halv och en hel",
+          subtypes: ["less_half", "equal_half", "between_half_one", "greater_one"]
+        },
+        {
+          id: 2,
+          shortName: "3. Blandad",
+          fullTitle: "Fas 3: Blandad form och bråkform",
+          subtypes: ["to_mixed_multi", "to_improper"]
+        },
+        {
+          id: 3,
+          shortName: "4. Decimal",
+          fullTitle: "Fas 4: Decimalform",
+          subtypes: ["fourths", "mixed_num"]
+        },
+        {
+          id: 4,
+          shortName: "5. Ordna",
+          fullTitle: "Fas 5: Storleksordning",
+          subtypes: ["same_den", "same_num", "mixed_bench"]
+        }
+      ];
+
+      // Balanced deck picker: prevents repeating the same subtype 3 times in a row
+      function drawFromSubtypes(phaseIdx, allowedSubtypes) {
+        const history = state.subtypeHistory[phaseIdx];
+        let deck = state.subtypeDecks[phaseIdx].filter((st) => allowedSubtypes.includes(st));
+
+        if (deck.length === 0) {
+          deck = shuffleArray(allowedSubtypes);
+        }
+
+        const last1 = history.length >= 1 ? history[history.length - 1] : null;
+        const last2 = history.length >= 2 ? history[history.length - 2] : null;
+        const forbidden = last1 !== null && last1 === last2 ? last1 : null;
+
+        let pickIdx = deck.findIndex((st) => st !== forbidden);
+        if (pickIdx === -1) {
+          deck = shuffleArray(allowedSubtypes);
+          pickIdx = deck.findIndex((st) => st !== forbidden);
+          if (pickIdx === -1) pickIdx = 0;
+        }
+
+        const chosen = deck.splice(pickIdx, 1)[0];
+        state.subtypeDecks[phaseIdx] = deck;
+        history.push(chosen);
+        return chosen;
+      }
+
+      // Phase 1 Generator: Original balanced mix of Circle, Horizontal Bar, and Rectangular/Square Grid
+      function generatePhase1() {
+        const subtype = drawFromSubtypes(0, ["circle", "bar", "grid"]);
+
+        if (subtype === "circle") {
+          const den = pickRandom([2, 3, 4, 5, 6, 8, 10, 12]);
+          const num = randInt(1, den - 1);
+          const indices = Array.from({ length: den }, (_, i) => i);
+          const shaded = Math.random() < 0.65
+            ? indices.slice(0, num)
+            : shuffleArray(indices).slice(0, num);
+          return { subtype, num, den, shape: "circle", shaded };
+        }
+
+        if (subtype === "bar") {
+          const den = pickRandom([2, 3, 4, 5, 6, 8, 10]);
+          const num = randInt(1, den - 1);
+          const indices = Array.from({ length: den }, (_, i) => i);
+          const shaded = shuffleArray(indices).slice(0, num);
+          return { subtype, num, den, shape: "bar", shaded };
+        }
+
+        const gridLayouts = [
+          { rows: 2, cols: 3 },
+          { rows: 2, cols: 4 },
+          { rows: 2, cols: 5 },
+          { rows: 3, cols: 3 },
+          { rows: 3, cols: 4 }
+        ];
+        const layout = pickRandom(gridLayouts);
+        const den = layout.rows * layout.cols;
+        const num = randInt(1, den - 1);
+        const indices = Array.from({ length: den }, (_, i) => i);
+        const shaded = shuffleArray(indices).slice(0, num);
+        return { subtype, num, den, shape: "grid", rows: layout.rows, cols: layout.cols, shaded };
+      }
+
+      // Phase 2 Generator: Progressive (0-1 pts: even denominators -> 2+ pts: odd denominators included)
+      function generatePhase2() {
+        const score = state.scores[1];
+        const subtype = drawFromSubtypes(1, ["less_half", "equal_half", "between_half_one", "greater_one"]);
+
+        if (subtype === "equal_half") {
+          const halfNum = score < 2 ? pickRandom([2, 3, 4, 5]) : randInt(3, 9);
+          return { subtype, num: halfNum, den: halfNum * 2, cat: "equal_half" };
+        }
+
+        if (score < 2) {
+          // Tier 1 (0-1 pts): Even denominators with clean halves
+          const den = pickRandom([4, 6, 8, 10, 12]);
+          const half = den / 2;
+          if (subtype === "less_half") {
+            const num = randInt(1, half - 1);
+            return { subtype, num, den, cat: "less_half" };
+          }
+          if (subtype === "between_half_one") {
+            const num = randInt(half + 1, den - 1);
+            return { subtype, num, den, cat: "between_half_one" };
+          }
+          const num = randInt(den + 1, den + Math.max(2, half));
+          return { subtype, num, den, cat: "greater_one" };
+        }
+
+        // Tier 2 (2+ pts): Odd denominators (thirds, fifths, sevenths, ninths, elevenths)
+        const den = pickRandom([3, 5, 7, 9, 11]);
+        if (subtype === "less_half") {
+          const maxNum = Math.floor(den / 2);
+          const num = randInt(1, Math.max(1, maxNum));
+          return { subtype, num, den, cat: "less_half" };
+        }
+        if (subtype === "between_half_one") {
+          const minNum = Math.floor(den / 2) + 1;
+          const num = randInt(minNum, den - 1);
+          return { subtype, num, den, cat: "between_half_one" };
+        }
+        const num = randInt(den + 1, den + Math.max(2, Math.floor(den * 0.7)));
+        return { subtype, num, den, cat: "greater_one" };
+      }
+
+      // Phase 3 Generator (Blandad form <-> Bråkform):
+      // 0-1 pts: 1 whole (bråkform -> blandad form)
+      // 2+ pts: Mix of 2-3 wholes (bråkform -> blandad form) AND opposite direction (blandad form -> bråkform)
+      function generatePhase3() {
+        const score = state.scores[2];
+
+        if (score < 2) {
+          const den = pickRandom([3, 4, 5, 6, 8]);
+          const rem = randInt(1, den - 1);
+          const whole = 1;
+          const num = whole * den + rem;
+          return {
+            mode: "to_mixed",
+            tierLabel: "Steg 1: 1 hel",
+            whole,
+            rem,
+            num,
+            den
+          };
+        }
+
+        const mode = drawFromSubtypes(2, ["to_mixed_multi", "to_improper"]);
+        const den = pickRandom([3, 4, 5, 6, 8]);
+        const rem = randInt(1, den - 1);
+
+        if (mode === "to_mixed_multi") {
+          const whole = pickRandom([2, 3]);
+          const num = whole * den + rem;
+          return {
+            mode: "to_mixed",
+            tierLabel: "Steg 2: Flera hela & båda hållen",
+            whole,
+            rem,
+            num,
+            den
+          };
+        }
+
+        const whole = pickRandom([1, 2, 3]);
+        const num = whole * den + rem;
+        return {
+          mode: "to_improper",
+          tierLabel: "Steg 2: Flera hela & båda hållen",
+          whole,
+          rem,
+          num,
+          den
+        };
+      }
+
+      // Phase 4 Generator (Decimalform):
+      // 0-1 pts: Halves, fifths, tenths
+      // 2-3 pts: Fourths & mixed numbers
+      // 4+ pts: Hundredths (e.g., 6/100)
+      function generatePhase4() {
+        const score = state.scores[3];
+
+        if (score < 2) {
+          const candidates = [
+            { whole: 0, num: 1, den: 2, val: 0.5 },
+            { whole: 0, num: 1, den: 5, val: 0.2 },
+            { whole: 0, num: 2, den: 5, val: 0.4 },
+            { whole: 0, num: 3, den: 5, val: 0.6 },
+            { whole: 0, num: 4, den: 5, val: 0.8 },
+            { whole: 0, num: 1, den: 10, val: 0.1 },
+            { whole: 0, num: 3, den: 10, val: 0.3 },
+            { whole: 0, num: 7, den: 10, val: 0.7 },
+            { whole: 0, num: 9, den: 10, val: 0.9 }
+          ];
+          return {
+            subtype: "simple_frac",
+            tierLabel: "Steg 1: Halvor, femtedelar & tiondelar",
+            ...pickRandom(candidates)
+          };
+        }
+
+        if (score < 4) {
+          const subtype = drawFromSubtypes(3, ["fourths", "mixed_num"]);
+          if (subtype === "fourths") {
+            const candidates = [
+              { whole: 0, num: 1, den: 4, val: 0.25 },
+              { whole: 0, num: 3, den: 4, val: 0.75 },
+              { whole: 0, num: 5, den: 4, val: 1.25 },
+              { whole: 0, num: 7, den: 4, val: 1.75 }
+            ];
+            return {
+              subtype: "fourths",
+              tierLabel: "Steg 2: Fjärdedelar & blandad form",
+              ...pickRandom(candidates)
+            };
+          }
+
+          const whole = randInt(1, 2);
+          const fracPart = pickRandom([
+            { num: 1, den: 2, dec: 0.5 },
+            { num: 1, den: 4, dec: 0.25 },
+            { num: 3, den: 4, dec: 0.75 },
+            { num: 1, den: 5, dec: 0.2 },
+            { num: 2, den: 5, dec: 0.4 },
+            { num: 3, den: 5, dec: 0.6 },
+            { num: 4, den: 5, dec: 0.8 },
+            { num: 1, den: 10, dec: 0.1 },
+            { num: 3, den: 10, dec: 0.3 },
+            { num: 7, den: 10, dec: 0.7 },
+            { num: 9, den: 10, dec: 0.9 }
+          ]);
+          return {
+            subtype: "mixed_num",
+            tierLabel: "Steg 2: Fjärdedelar & blandad form",
+            whole,
+            num: fracPart.num,
+            den: fracPart.den,
+            val: whole + fracPart.dec
+          };
+        }
+
+        // Tier 3 (4+ pts): Hundredths
+        const num = pickRandom([2, 3, 4, 5, 6, 7, 8, 9, 12, 15, 25, 35, 45, 75, 85]);
+        return {
+          subtype: "hundredths",
+          tierLabel: "Steg 3: Hundradelar",
+          whole: 0,
+          num,
+          den: 100,
+          val: num / 100
+        };
+      }
+
+      // Phase 5 Generator (Storleksordning):
+      // 0-1 pts: Lika nämnare (same_den)
+      // 2-3 pts: Lika täljare, olika nämnare (same_num)
+      // 4+ pts: Blandade nämnare jämfört med 1/2 och 1 (mixed_bench)
+      function generatePhase5() {
+        const score = state.scores[4];
+
+        if (score < 2) {
+          const den = pickRandom([5, 6, 7, 8, 9, 10]);
+          const candidates = Array.from({ length: den + 2 }, (_, i) => i + 1);
+          const chosenNums = shuffleArray(candidates).slice(0, 4).sort((a, b) => a - b);
+          return {
+            subtype: "same_den",
+            tierLabel: "Steg 1: Lika nämnare",
+            items: chosenNums.map((num) => ({ num, den })),
+            hint: `Alla fyra bråk har ${den} som nämnare – då är det bråket med minst täljare som är minst.`
+          };
+        }
+
+        if (score < 4) {
+          const num = pickRandom([1, 2, 3]);
+          const denPool = num === 1 ? [2, 3, 4, 5, 6, 8, 10] : [4, 5, 6, 7, 8, 9, 10, 12];
+          const chosenDens = shuffleArray(denPool).slice(0, 4).sort((a, b) => b - a);
+          return {
+            subtype: "same_num",
+            tierLabel: "Steg 2: Lika täljare, olika nämnare",
+            items: chosenDens.map((den) => ({ num, den })),
+            hint: `Alla fyra bråk har ${num} som täljare – ju större nämnaren är, desto mindre är varje del.`
+          };
+        }
+
+        // Tier 3 (4+ pts): Mixed denominators benchmarked against 1/2 and 1 whole
+        const ltHalf = pickRandom([
+          { num: 1, den: 5 },
+          { num: 1, den: 4 },
+          { num: 2, den: 7 },
+          { num: 2, den: 9 },
+          { num: 3, den: 8 },
+          { num: 3, den: 10 }
+        ]);
+        const half = pickRandom([
+          { num: 1, den: 2 },
+          { num: 3, den: 6 },
+          { num: 4, den: 8 },
+          { num: 5, den: 10 }
+        ]);
+        const nearOne = pickRandom([
+          { num: 3, den: 4 },
+          { num: 4, den: 5 },
+          { num: 5, den: 6 },
+          { num: 7, den: 8 },
+          { num: 5, den: 5 },
+          { num: 8, den: 8 }
+        ]);
+        const gtOne = pickRandom([
+          { num: 5, den: 4 },
+          { num: 6, den: 5 },
+          { num: 4, den: 3 },
+          { num: 9, den: 7 },
+          { num: 10, den: 8 }
+        ]);
+
+        return {
+          subtype: "mixed_bench",
+          tierLabel: "Steg 3: Blandade nämnare (jämför med en halv och en hel)",
+          items: [ltHalf, half, nearOne, gtOne],
+          hint: "Jämför bråken med en halv och en hel för att se vilket bråk som är minst och störst."
+        };
+      }
+
+      function buildQuestionForPhase(phaseIdx) {
+        const prevSig = state.currentQuestions[phaseIdx]
+          ? JSON.stringify(state.currentQuestions[phaseIdx])
+          : "";
+
+        let q = null;
+        let attempts = 0;
+        do {
+          if (phaseIdx === 0) q = generatePhase1();
+          else if (phaseIdx === 1) q = generatePhase2();
+          else if (phaseIdx === 2) q = generatePhase3();
+          else if (phaseIdx === 3) q = generatePhase4();
+          else q = generatePhase5();
+          attempts++;
+        } while (JSON.stringify(q) === prevSig && attempts < 14);
+
+        return q;
+      }
+
+      /* ========================================================================
+         3. APPLICATION STATE
+         ======================================================================== */
+      const state = {
+        activePhase: 0,
+        scores: [0, 0, 0, 0, 0],
+        completed: [false, false, false, false, false],
+        currentQuestions: [null, null, null, null, null],
+        subtypeDecks: [[], [], [], [], []],
+        subtypeHistory: [[], [], [], [], []],
+
+        teacherMode: false,
+        allFinished: false,
+        totalAttempts: 0,
+        totalCorrect: 0,
+
+        // Consecutive wrong answer tracking & 2-minute lock
+        consecutiveMistakes: 0,
+        lockedUntil: 0,
+        lockTimerId: null,
+
+        // Per-question interaction state
+        answered: false,
+        lastCorrect: false,
+        lastDelta: 0,
+        feedbackHtml: "",
+        inlineWarning: "",
+        wrongAttemptBanner: "",
+
+        // Draft inputs preserved across re-renders (e.g. toggling Visa hjälpmedel or fixing a mistake)
+        p1DraftNum: "",
+        p1DraftDen: "",
+
+        selectedMcOption: null,
+        wrongMcOptions: [],
+
+        p3DraftWhole: "",
+        p3DraftNum: "",
+        p3DraftDen: "",
+        p3DraftImpNum: "",
+        p3DraftImpDen: "",
+        showPhase3Help: false,
+
+        p4DraftDec: "",
+        showPhase4Help: false,
+
+        orderSlots: [null, null, null, null],
+        shuffledPoolOrder: [0, 1, 2, 3],
+
+        lastAdvanceTime: 0
+      };
+
+      /* ========================================================================
+         4. GUARANTEED-VISIBLE SVG BUILDERS (EXPLICIT PIXEL WIDTH & HEIGHT)
+         ======================================================================== */
+      function buildShapeSvg(item) {
+        const fillShaded = "#4f46e5";
+        const fillEmpty = "#e2e8f0";
+        const strokeCol = "#1e293b";
+
+        if (item.shape === "circle") {
+          const cx = 115;
+          const cy = 115;
+          const r = 94;
+          const n = item.den;
+          let paths = "";
+
+          for (let i = 0; i < n; i++) {
+            const startAngle = (i * 2 * Math.PI) / n - Math.PI / 2;
+            const endAngle = ((i + 1) * 2 * Math.PI) / n - Math.PI / 2;
+            const x1 = (cx + r * Math.cos(startAngle)).toFixed(2);
+            const y1 = (cy + r * Math.sin(startAngle)).toFixed(2);
+            const x2 = (cx + r * Math.cos(endAngle)).toFixed(2);
+            const y2 = (cy + r * Math.sin(endAngle)).toFixed(2);
+            const largeArc = (2 * Math.PI) / n > Math.PI ? 1 : 0;
+            const fill = item.shaded.includes(i) ? fillShaded : fillEmpty;
+
+            paths += `<path d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${largeArc} 1 ${x2} ${y2} Z" fill="${fill}" stroke="${strokeCol}" stroke-width="2.4" stroke-linejoin="round" />`;
+          }
+          return `<svg width="230" height="230" viewBox="0 0 230 230" style="display:block; margin:0 auto;" role="img" aria-label="Cirkel med ${item.num} av ${n} delar färgade">${paths}</svg>`;
+        }
+
+        if (item.shape === "bar") {
+          const n = item.den;
+          const barW = 208;
+          const barH = 72;
+          const startX = (230 - barW) / 2;
+          const startY = (230 - barH) / 2;
+          const cellW = barW / n;
+          let rects = "";
+
+          for (let i = 0; i < n; i++) {
+            const fill = item.shaded.includes(i) ? fillShaded : fillEmpty;
+            rects += `<rect x="${(startX + i * cellW).toFixed(2)}" y="${startY}" width="${cellW.toFixed(2)}" height="${barH}" fill="${fill}" stroke="${strokeCol}" stroke-width="2.4" />`;
+          }
+          return `<svg width="230" height="230" viewBox="0 0 230 230" style="display:block; margin:0 auto;" role="img" aria-label="Rektangel med ${item.num} av ${n} delar färgade">${rects}</svg>`;
+        }
+
+        const rows = item.rows;
+        const cols = item.cols;
+        const maxGridW = 200;
+        const maxGridH = 174;
+        const cellSize = Math.floor(Math.min(maxGridW / cols, maxGridH / rows));
+        const gridW = cols * cellSize;
+        const gridH = rows * cellSize;
+        const startX = Math.round((230 - gridW) / 2);
+        const startY = Math.round((230 - gridH) / 2);
+        let cells = "";
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const idx = r * cols + c;
+            const fill = item.shaded.includes(idx) ? fillShaded : fillEmpty;
+            cells += `<rect x="${startX + c * cellSize}" y="${startY + r * cellSize}" width="${cellSize}" height="${cellSize}" fill="${fill}" stroke="${strokeCol}" stroke-width="2.4" />`;
+          }
+        }
+        return `<svg width="230" height="230" viewBox="0 0 230 230" style="display:block; margin:0 auto;" role="img" aria-label="Rutnät med ${item.num} av ${item.den} rutor färgade">${cells}</svg>`;
+      }
+
+      // Phase 3 Visual Aid: Circle Diagram showing whole circles + leftover fraction parts
+      function buildMixedDiagramSvg(num, den) {
+        const totalCircles = Math.ceil(num / den);
+        const fillShaded = "#4f46e5";
+        const fillEmpty = "#e2e8f0";
+        const strokeCol = "#1e293b";
+
+        const radius = totalCircles <= 3 ? 34 : totalCircles === 4 ? 28 : 23;
+        const gap = totalCircles <= 3 ? 16 : 11;
+        const totalW = totalCircles * radius * 2 + (totalCircles - 1) * gap;
+        const startX = (340 - totalW) / 2 + radius;
+        const cy = 50;
+
+        let svgContent = "";
+        let remainingShaded = num;
+
+        for (let cIdx = 0; cIdx < totalCircles; cIdx++) {
+          const cx = startX + cIdx * (radius * 2 + gap);
+
+          for (let s = 0; s < den; s++) {
+            const isShaded = remainingShaded > 0;
+            if (isShaded) remainingShaded -= 1;
+
+            const startAngle = (s * 2 * Math.PI) / den - Math.PI / 2;
+            const endAngle = ((s + 1) * 2 * Math.PI) / den - Math.PI / 2;
+            const x1 = (cx + radius * Math.cos(startAngle)).toFixed(2);
+            const y1 = (cy + radius * Math.sin(startAngle)).toFixed(2);
+            const x2 = (cx + radius * Math.cos(endAngle)).toFixed(2);
+            const y2 = (cy + radius * Math.sin(endAngle)).toFixed(2);
+            const largeArc = (2 * Math.PI) / den > Math.PI ? 1 : 0;
+            const fill = isShaded ? fillShaded : fillEmpty;
+
+            svgContent += `<path d="M ${cx} ${cy} L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArc} 1 ${x2} ${y2} Z" fill="${fill}" stroke="${strokeCol}" stroke-width="1.8" stroke-linejoin="round" />`;
+          }
+        }
+
+        return `<svg width="340" height="100" viewBox="0 0 340 100" style="display:block; margin:0 auto; max-width:100%;" role="img" aria-label="Hjälpbild som visar ${num} av ${den} delar uppdelade i hela cirklar">${svgContent}</svg>`;
+      }
+
+      // Phase 4 Visual Aid: Parallel Fraction & Decimal Number Line
+      function buildParallelNumberLineSvg(item) {
+        const exactVal = item.whole + item.num / item.den;
+        const maxWhole = Math.max(1, Math.min(3, Math.ceil(exactVal)));
+        const svgW = 650;
+        const svgH = 118;
+        const trackStartX = 96;
+        const trackEndX = 622;
+        const trackSpan = trackEndX - trackStartX;
+        const topY = 36;
+        const botY = 86;
+
+        let elements = "";
+
+        elements += `<text x="8" y="${topY + 4}" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#4338ca">Bråkform</text>`;
+        elements += `<text x="8" y="${botY + 4}" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a">Decimalform</text>`;
+
+        elements += `<line x1="${trackStartX}" y1="${topY}" x2="${trackEndX}" y2="${topY}" stroke="#4338ca" stroke-width="2.2" />`;
+        elements += `<line x1="${trackStartX}" y1="${botY}" x2="${trackEndX}" y2="${botY}" stroke="#0f172a" stroke-width="2.2" />`;
+
+        const isHundredths = item.den === 100;
+        const subDiv = isHundredths ? 10 : item.den;
+        const totalSteps = maxWhole * subDiv;
+        const targetPosVal = exactVal;
+
+        for (let k = 0; k <= totalSteps; k++) {
+          const val = k / subDiv;
+          const x = trackStartX + (val / maxWhole) * trackSpan;
+          const isWhole = k % subDiv === 0;
+          const isTarget = !isHundredths && Math.abs(val - targetPosVal) < 1e-6;
+          const nearHundredthCallout = isHundredths && !isWhole && Math.abs(val - targetPosVal) < 0.085;
+
+          const showSubLabel =
+            !nearHundredthCallout &&
+            (isWhole ||
+              isTarget ||
+              (maxWhole === 1 && subDiv <= 10) ||
+              (maxWhole === 2 && subDiv <= 5) ||
+              (maxWhole === 3 && subDiv <= 2));
+
+          if (isTarget) {
+            elements += `<line x1="${x.toFixed(1)}" y1="${topY}" x2="${x.toFixed(1)}" y2="${botY}" stroke="#d97706" stroke-width="2.2" stroke-dasharray="4 3" />`;
+          } else if (isWhole) {
+            elements += `<line x1="${x.toFixed(1)}" y1="${topY + 6}" x2="${x.toFixed(1)}" y2="${botY - 6}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="2 3" />`;
+          }
+
+          const tickHalf = isWhole || isTarget ? 7 : 4;
+          elements += `<line x1="${x.toFixed(1)}" y1="${topY - tickHalf}" x2="${x.toFixed(1)}" y2="${topY + tickHalf}" stroke="${isTarget ? "#d97706" : "#4338ca"}" stroke-width="${isWhole || isTarget ? "2.4" : "1.4"}" />`;
+          elements += `<line x1="${x.toFixed(1)}" y1="${botY - tickHalf}" x2="${x.toFixed(1)}" y2="${botY + tickHalf}" stroke="${isTarget ? "#d97706" : "#0f172a"}" stroke-width="${isWhole || isTarget ? "2.4" : "1.4"}" />`;
+
+          if (showSubLabel) {
+            const topColor = isTarget ? "#92400e" : "#0f172a";
+            const botColor = isTarget ? "#92400e" : "#0f172a";
+
+            if (isTarget) {
+              elements += `<rect x="${(x - 21).toFixed(1)}" y="2" width="42" height="26" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6" />`;
+              elements += `<rect x="${(x - 21).toFixed(1)}" y="${botY + 7}" width="42" height="20" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" />`;
+            }
+
+            if (isWhole) {
+              const wInt = Math.round(val);
+              elements += `<text x="${x.toFixed(1)}" y="21" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="800" fill="${topColor}">${wInt}</text>`;
+            } else {
+              const wPart = Math.floor(k / subDiv);
+              const rPart = k % subDiv;
+              if (item.whole > 0 && wPart > 0) {
+                elements += `<text x="${(x - 10).toFixed(1)}" y="21" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="800" fill="${topColor}">${wPart}</text>`;
+                elements += `<text x="${(x + 5).toFixed(1)}" y="13" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="800" fill="${topColor}">${rPart}</text>`;
+                elements += `<line x1="${(x - 2).toFixed(1)}" y1="15.5" x2="${(x + 12).toFixed(1)}" y2="15.5" stroke="${topColor}" stroke-width="1.4" />`;
+                elements += `<text x="${(x + 5).toFixed(1)}" y="26" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="800" fill="${topColor}">${subDiv}</text>`;
+              } else {
+                elements += `<text x="${x.toFixed(1)}" y="13" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="800" fill="${topColor}">${k}</text>`;
+                elements += `<line x1="${(x - 8).toFixed(1)}" y1="15.5" x2="${(x + 8).toFixed(1)}" y2="15.5" stroke="${topColor}" stroke-width="1.4" />`;
+                elements += `<text x="${x.toFixed(1)}" y="26" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="800" fill="${topColor}">${subDiv}</text>`;
+              }
+            }
+
+            const decStr = formatSwedishDecimal(val);
+            elements += `<text x="${x.toFixed(1)}" y="${botY + 21}" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11.5" font-weight="${isWhole || isTarget ? "800" : "700"}" fill="${botColor}">${decStr}</text>`;
+          }
+        }
+
+        if (isHundredths) {
+          const tx = trackStartX + (targetPosVal / maxWhole) * trackSpan;
+          elements += `<line x1="${tx.toFixed(1)}" y1="${topY}" x2="${tx.toFixed(1)}" y2="${botY}" stroke="#d97706" stroke-width="2" stroke-dasharray="3 2" />`;
+          elements += `<circle cx="${tx.toFixed(1)}" cy="${topY}" r="3.5" fill="#d97706" />`;
+          elements += `<circle cx="${tx.toFixed(1)}" cy="${botY}" r="3.5" fill="#d97706" />`;
+          elements += `<rect x="${(tx - 17).toFixed(1)}" y="2" width="34" height="25" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />`;
+          elements += `<text x="${tx.toFixed(1)}" y="12" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#92400e">${item.num}</text>`;
+          elements += `<line x1="${(tx - 11).toFixed(1)}" y1="14.5" x2="${(tx + 11).toFixed(1)}" y2="14.5" stroke="#92400e" stroke-width="1.3" />`;
+          elements += `<text x="${tx.toFixed(1)}" y="24" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#92400e">${item.den}</text>`;
+
+          elements += `<rect x="${(tx - 19).toFixed(1)}" y="${botY + 7}" width="38" height="19" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.4" />`;
+          elements += `<text x="${tx.toFixed(1)}" y="${botY + 20}" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#92400e">${formatSwedishDecimal(targetPosVal)}</text>`;
+        }
+
+        return `<svg width="650" height="118" viewBox="0 0 ${svgW} ${svgH}" style="display:block; margin:0 auto; max-width:100%;" role="img" aria-label="Parallell tallinje med bråkform överst och decimalform underst">${elements}</svg>`;
+      }
+
+      /* ========================================================================
+         5. QUESTION PREPARATION, LOCK TIMER & PHASE NAVIGATION
+         ======================================================================== */
+      function getCurrentQuestion(phaseIdx = state.activePhase) {
+        if (!state.currentQuestions[phaseIdx]) {
+          state.currentQuestions[phaseIdx] = buildQuestionForPhase(phaseIdx);
+        }
+        return state.currentQuestions[phaseIdx];
+      }
+
+      function isAlreadySortedAscending(orderIndices, items) {
+        for (let i = 0; i < orderIndices.length - 1; i++) {
+          const currVal = items[orderIndices[i]].num / items[orderIndices[i]].den;
+          const nextVal = items[orderIndices[i + 1]].num / items[orderIndices[i + 1]].den;
+          if (currVal > nextVal) {
+            return false;
+          }
+        }
+        return true;
+      }
+
+      function generateGuaranteedUnsortedOrder(items) {
+        const order = [0, 1, 2, 3];
+        let safety = 0;
+        do {
+          for (let i = order.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const tmp = order[i];
+            order[i] = order[j];
+            order[j] = tmp;
+          }
+          safety += 1;
+        } while (isAlreadySortedAscending(order, items) && safety < 60);
+
+        if (isAlreadySortedAscending(order, items)) {
+          return [3, 2, 1, 0];
+        }
+        return order;
+      }
+
+      function initQuestionState() {
+        const p = state.activePhase;
+        state.currentQuestions[p] = buildQuestionForPhase(p);
+
+        state.answered = false;
+        state.lastCorrect = false;
+        state.lastDelta = 0;
+        state.feedbackHtml = "";
+        state.inlineWarning = "";
+        state.wrongAttemptBanner = "";
+
+        state.p1DraftNum = "";
+        state.p1DraftDen = "";
+
+        state.selectedMcOption = null;
+        state.wrongMcOptions = [];
+
+        state.p3DraftWhole = "";
+        state.p3DraftNum = "";
+        state.p3DraftDen = "";
+        state.p3DraftImpNum = "";
+        state.p3DraftImpDen = "";
+        state.showPhase3Help = false;
+
+        state.p4DraftDec = "";
+        state.showPhase4Help = false;
+
+        if (p === 4) {
+          state.orderSlots = [null, null, null, null];
+          const q = getCurrentQuestion(4);
+          state.shuffledPoolOrder = generateGuaranteedUnsortedOrder(q.items);
+        }
+      }
+
+      function syncDraftInputsFromDOM() {
+        const p = state.activePhase;
+        if (p === 0) {
+          const n = document.getElementById("p1NumInput");
+          const d = document.getElementById("p1DenInput");
+          if (n) state.p1DraftNum = n.value;
+          if (d) state.p1DraftDen = d.value;
+        } else if (p === 2) {
+          const w = document.getElementById("p3WholeInput");
+          const n = document.getElementById("p3NumInput");
+          const d = document.getElementById("p3DenInput");
+          const inum = document.getElementById("p3ImpNumInput");
+          const iden = document.getElementById("p3ImpDenInput");
+          if (w) state.p3DraftWhole = w.value;
+          if (n) state.p3DraftNum = n.value;
+          if (d) state.p3DraftDen = d.value;
+          if (inum) state.p3DraftImpNum = inum.value;
+          if (iden) state.p3DraftImpDen = iden.value;
+        } else if (p === 3) {
+          const dec = document.getElementById("p4DecInput");
+          if (dec) state.p4DraftDec = dec.value;
+        }
+      }
+
+      function togglePhase3Help() {
+        if (isScreenLocked()) return;
+        syncDraftInputsFromDOM();
+        state.showPhase3Help = !state.showPhase3Help;
+        render();
+      }
+
+      function togglePhase4Help() {
+        if (isScreenLocked()) return;
+        syncDraftInputsFromDOM();
+        state.showPhase4Help = !state.showPhase4Help;
+        render();
+      }
+
+      function isScreenLocked() {
+        return state.lockedUntil > Date.now();
+      }
+
+      function formatCountdown(ms) {
+        const totalSeconds = Math.max(0, Math.ceil(ms / 1000));
+        const mins = Math.floor(totalSeconds / 60);
+        const secs = totalSeconds % 60;
+        return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      }
+
+      function updateLockOverlayUI() {
+        const overlay = document.getElementById("lockOverlay");
+        const timerDisplay = document.getElementById("lockTimerDisplay");
+        const remaining = state.lockedUntil - Date.now();
+
+        if (remaining <= 0) {
+          unlockScreen();
+          return;
+        }
+
+        overlay.classList.add("open");
+        timerDisplay.textContent = formatCountdown(remaining);
+      }
+
+      function startTwoMinuteLock() {
+        state.lockedUntil = Date.now() + LOCK_DURATION_MS;
+        updateLockOverlayUI();
+        if (state.lockTimerId) {
+          clearInterval(state.lockTimerId);
+        }
+        state.lockTimerId = setInterval(updateLockOverlayUI, 250);
+      }
+
+      function unlockScreen() {
+        state.lockedUntil = 0;
+        state.consecutiveMistakes = 0;
+        if (state.lockTimerId) {
+          clearInterval(state.lockTimerId);
+          state.lockTimerId = null;
+        }
+        const overlay = document.getElementById("lockOverlay");
+        if (overlay) overlay.classList.remove("open");
+        focusPrimaryInput();
+      }
+
+      function isPhaseUnlocked(phaseIdx) {
+        if (state.teacherMode) return true;
+        if (phaseIdx === 0) return true;
+        return state.completed[phaseIdx - 1];
+      }
+
+      function switchPhase(phaseIdx) {
+        if (isScreenLocked()) return;
+        if (!isPhaseUnlocked(phaseIdx)) return;
+        state.allFinished = false;
+        state.activePhase = phaseIdx;
+        initQuestionState();
+        render();
+        focusPrimaryInput();
+      }
+
+      function advanceQuestion() {
+        if (isScreenLocked()) return;
+        const now = Date.now();
+        if (now - state.lastAdvanceTime < 180) return;
+        state.lastAdvanceTime = now;
+
+        const p = state.activePhase;
+
+        if (state.scores[p] >= TARGET_SCORE) {
+          state.completed[p] = true;
+          if (p < 4) {
+            state.activePhase = p + 1;
+            initQuestionState();
+            render();
+            focusPrimaryInput();
+            return;
+          } else {
+            state.allFinished = true;
+            render();
+            return;
+          }
+        }
+
+        initQuestionState();
+        render();
+        focusPrimaryInput();
+      }
+
+      function skipQuestionSilently() {
+        if (isScreenLocked() || state.allFinished) return;
+        initQuestionState();
+        render();
+        focusPrimaryInput();
+      }
+
+      function focusPrimaryInput() {
+        if (isScreenLocked()) return;
+        requestAnimationFrame(() => {
+          const el = document.querySelector("[data-autofocus='true']");
+          if (el && !el.disabled) {
+            el.focus();
+          }
+        });
+      }
+
+      /* ========================================================================
+         6. SCORING & SUBMISSION VALIDATORS (MUST CORRECT BEFORE ADVANCING)
+         ======================================================================== */
+      function recordWrongAttempt(guidanceHtml) {
+        const p = state.activePhase;
+        state.totalAttempts += 1;
+        const prev = state.scores[p];
+        state.scores[p] = Math.max(0, prev - 1);
+        state.lastDelta = state.scores[p] - prev;
+        state.inlineWarning = "";
+
+        const deltaLabel = state.lastDelta === -1 ? "-1 poäng" : "0 poäng";
+        state.wrongAttemptBanner = `
+          <div class="feedback-panel error" role="status" aria-live="polite">
+            <div class="feedback-header">
+              <span>Inte riktigt – försök igen!</span>
+              <span class="points-delta">${deltaLabel}</span>
+            </div>
+            <div class="feedback-body">${guidanceHtml}</div>
+          </div>
+        `;
+
+        state.consecutiveMistakes += 1;
+        render();
+
+        if (state.consecutiveMistakes > LOCK_CONSECUTIVE_LIMIT) {
+          startTwoMinuteLock();
+        }
+      }
+
+      function recordCorrectOutcome(explanationHtml) {
+        const p = state.activePhase;
+        state.totalAttempts += 1;
+        state.totalCorrect += 1;
+        state.consecutiveMistakes = 0;
+        state.answered = true;
+        state.lastCorrect = true;
+        state.inlineWarning = "";
+        state.wrongAttemptBanner = "";
+
+        const prev = state.scores[p];
+        state.scores[p] = Math.min(TARGET_SCORE, prev + 1);
+        state.lastDelta = state.scores[p] - prev;
+        if (state.scores[p] >= TARGET_SCORE) {
+          state.completed[p] = true;
+        }
+
+        state.feedbackHtml = explanationHtml;
+        render();
+        requestAnimationFrame(() => {
+          const nextBtn = document.getElementById("nextQuestionBtn");
+          if (nextBtn) nextBtn.focus();
+        });
+      }
+
+      // Phase 1 Submit (Andel av figur)
+      function submitPhase1() {
+        if (isScreenLocked() || state.answered) return;
+        const numEl = document.getElementById("p1NumInput");
+        const denEl = document.getElementById("p1DenInput");
+        const rawNum = numEl.value.trim();
+        const rawDen = denEl.value.trim();
+        state.p1DraftNum = rawNum;
+        state.p1DraftDen = rawDen;
+
+        if (rawNum === "" || rawDen === "") {
+          state.inlineWarning = "Fyll i både täljare och nämnare innan du kontrollerar.";
+          render();
+          return;
+        }
+
+        const num = Number(rawNum);
+        const den = Number(rawDen);
+
+        if (!Number.isInteger(num) || !Number.isInteger(den) || num < 0 || den <= 0) {
+          state.inlineWarning = "Skriv positiva heltal (nämnaren får inte vara 0).";
+          render();
+          return;
+        }
+
+        const item = getCurrentQuestion(0);
+        const isCorrect = num * item.den === item.num * den;
+        const d = gcd(item.num, item.den);
+        const simpNum = item.num / d;
+        const simpDen = item.den / d;
+
+        if (isCorrect) {
+          let msg = `Figuren visar ${renderFrac(item.num, item.den)} färgat.`;
+          if (d > 1 && (num !== simpNum || den !== simpDen)) {
+            msg += ` Bra tips: ${renderFrac(item.num, item.den)} kan även förkortas till ${renderFrac(simpNum, simpDen)}.`;
+          } else if (d > 1 && num === simpNum && den === simpDen) {
+            msg += ` Snyggt förkortat från ${renderFrac(item.num, item.den)} till ${renderFrac(simpNum, simpDen)}!`;
+          }
+          recordCorrectOutcome(msg);
+        } else {
+          const tip = `Räkna hur många lika stora delar figuren är indelad i (nämnaren) och hur många av dem som är färgade (täljaren). Ändra ditt svar och försök igen!`;
+          recordWrongAttempt(tip);
+          requestAnimationFrame(() => {
+            const input = document.getElementById("p1NumInput");
+            if (input) {
+              input.focus();
+              input.select();
+            }
+          });
+        }
+      }
+
+      // Phase 2 Submit (Jämföra bråk)
+      function submitPhase2(chosenCat) {
+        if (isScreenLocked() || state.answered) return;
+        if (state.wrongMcOptions.includes(chosenCat)) return;
+
+        const item = getCurrentQuestion(1);
+        const halfStr = formatSwedishDecimal(item.den / 2);
+
+        if (chosenCat === item.cat) {
+          state.selectedMcOption = chosenCat;
+          let reason = "";
+          if (item.cat === "equal_half") {
+            reason = `Hälften av nämnaren ${item.den} är ${halfStr}. Eftersom täljaren är ${item.num} gäller ${renderFrac(item.num, item.den)} = ${renderFrac(1, 2)}.`;
+          } else if (item.cat === "less_half") {
+            reason = `Hälften av nämnaren ${item.den} är ${halfStr}. Eftersom täljaren ${item.num} är mindre än ${halfStr} gäller ${renderFrac(item.num, item.den)} &lt; ${renderFrac(1, 2)}.`;
+          } else if (item.cat === "between_half_one") {
+            reason = `Hälften av nämnaren ${item.den} är ${halfStr}. Täljaren ${item.num} ligger mellan ${halfStr} och ${item.den}, så ${renderFrac(1, 2)} &lt; ${renderFrac(item.num, item.den)} &lt; 1.`;
+          } else {
+            reason = `Täljaren ${item.num} är större än nämnaren ${item.den}, så ${renderFrac(item.num, item.den)} &gt; 1.`;
+          }
+          recordCorrectOutcome(reason);
+        } else {
+          state.wrongMcOptions.push(chosenCat);
+          const tip = `Jämför täljaren (${item.num}) med hälften av nämnaren (${halfStr}) och med en hel (${item.den}). Välj rätt alternativ för att gå vidare!`;
+          recordWrongAttempt(tip);
+        }
+      }
+
+      // Phase 3 Submit (Blandad form <-> Bråkform)
+      function submitPhase3() {
+        if (isScreenLocked() || state.answered) return;
+        const item = getCurrentQuestion(2);
+
+        if (item.mode === "to_mixed") {
+          const wholeEl = document.getElementById("p3WholeInput");
+          const numEl = document.getElementById("p3NumInput");
+          const denEl = document.getElementById("p3DenInput");
+
+          const rawWhole = wholeEl.value.trim();
+          const rawNum = numEl.value.trim();
+          const rawDen = denEl.value.trim();
+
+          state.p3DraftWhole = rawWhole;
+          state.p3DraftNum = rawNum;
+          state.p3DraftDen = rawDen;
+
+          if (rawWhole === "" || rawNum === "" || rawDen === "") {
+            state.inlineWarning = "Fyll i heltal, täljare och nämnare.";
+            render();
+            return;
+          }
+
+          const whole = Number(rawWhole);
+          const num = Number(rawNum);
+          const den = Number(rawDen);
+
+          if (!Number.isInteger(whole) || !Number.isInteger(num) || !Number.isInteger(den) || whole < 1 || num <= 0 || den <= 1) {
+            state.inlineWarning = "Kontrollera att heltalet är minst 1 och att bråkdelen har positiva heltal.";
+            render();
+            return;
+          }
+
+          const correctWhole = Math.floor(item.num / item.den);
+          const correctRem = item.num % item.den;
+          const d = gcd(correctRem, item.den);
+          const simpNum = correctRem / d;
+          const simpDen = item.den / d;
+
+          if (num >= den) {
+            state.showPhase3Help = true;
+            recordWrongAttempt("Täljaren i bråkdelen måste vara mindre än nämnaren i blandad form. Räkna antalet hela cirklar och bråkdelen som blir över i bilden nedan, och försök igen!");
+            requestAnimationFrame(() => {
+              const input = document.getElementById("p3WholeInput");
+              if (input) {
+                input.focus();
+                input.select();
+              }
+            });
+            return;
+          }
+
+          const totalStudentNum = whole * den + num;
+          const isCorrect = totalStudentNum * item.den === item.num * den;
+
+          if (isCorrect) {
+            let msg = `Helt rätt! ${renderFrac(item.num, item.den)} = ${renderMixed(correctWhole, correctRem, item.den)}.`;
+            if (d > 1 && (num !== simpNum || den !== simpDen)) {
+              msg += ` Kan även förkortas till ${renderMixed(correctWhole, simpNum, simpDen)}.`;
+            }
+            recordCorrectOutcome(msg);
+          } else {
+            state.showPhase3Help = true;
+            recordWrongAttempt(`Varje hel cirkel består av ${item.den} delar. Räkna antalet hela cirklar och bråkdelen som blir över i bilden nedan, och försök igen!`);
+            requestAnimationFrame(() => {
+              const input = document.getElementById("p3WholeInput");
+              if (input) {
+                input.focus();
+                input.select();
+              }
+            });
+          }
+        } else {
+          // mode === "to_improper" (Blandad form -> Bråkform)
+          const numEl = document.getElementById("p3ImpNumInput");
+          const denEl = document.getElementById("p3ImpDenInput");
+
+          const rawNum = numEl.value.trim();
+          const rawDen = denEl.value.trim();
+
+          state.p3DraftImpNum = rawNum;
+          state.p3DraftImpDen = rawDen;
+
+          if (rawNum === "" || rawDen === "") {
+            state.inlineWarning = "Fyll i både täljare och nämnare innan du kontrollerar.";
+            render();
+            return;
+          }
+
+          const num = Number(rawNum);
+          const den = Number(rawDen);
+
+          if (!Number.isInteger(num) || !Number.isInteger(den) || num <= 0 || den <= 1) {
+            state.inlineWarning = "Skriv positiva heltal (nämnaren ska vara större än 1).";
+            render();
+            return;
+          }
+
+          const isCorrect = num * item.den === item.num * den;
+
+          if (isCorrect) {
+            const msg = `Helt rätt! ${renderMixed(item.whole, item.rem, item.den)} = ${renderFrac(item.num, item.den)} (${item.whole} · ${item.den} + ${item.rem} = ${item.num} delar).`;
+            recordCorrectOutcome(msg);
+          } else {
+            state.showPhase3Help = true;
+            let tip = `Varje hel cirkel består av ${item.den} delar. ${item.whole} hela cirklar ger ${item.whole} · ${item.den} = ${item.whole * item.den} delar, plus ${item.rem} delar till. Räkna delarna i bilden nedan och försök igen!`;
+            if (den !== item.den) {
+              tip = `Behåll samma nämnare (${item.den}). Räkna hur många delar det blir sammanlagt i bilden nedan och försök igen!`;
+            }
+            recordWrongAttempt(tip);
+            requestAnimationFrame(() => {
+              const input = document.getElementById("p3ImpNumInput");
+              if (input) {
+                input.focus();
+                input.select();
+              }
+            });
+          }
+        }
+      }
+
+      // Phase 4 Submit (Decimalform)
+      function submitPhase4() {
+        if (isScreenLocked() || state.answered) return;
+        const decEl = document.getElementById("p4DecInput");
+        const rawInput = decEl.value.trim();
+        state.p4DraftDec = rawInput;
+        const raw = rawInput.replace(/\s+/g, "").replace(",", ".");
+
+        if (raw === "") {
+          state.inlineWarning = "Skriv ditt svar i decimalform innan du kontrollerar.";
+          render();
+          focusPrimaryInput();
+          return;
+        }
+
+        const parsed = Number(raw);
+        if (!Number.isFinite(parsed)) {
+          state.inlineWarning = "Skriv ett giltigt decimaltal.";
+          render();
+          focusPrimaryInput();
+          return;
+        }
+
+        const item = getCurrentQuestion(3);
+        const isCorrect = Math.abs(parsed - item.val) < 1e-6;
+        const swedishAns = formatSwedishDecimal(item.val);
+        const qDisplay = item.whole > 0
+          ? renderMixed(item.whole, item.num, item.den)
+          : renderFrac(item.num, item.den);
+
+        if (isCorrect) {
+          const msg = `Helt rätt! ${qDisplay} = <strong>${swedishAns}</strong> i decimalform.`;
+          recordCorrectOutcome(msg);
+        } else {
+          state.showPhase4Help = true;
+          const tip = item.den === 100
+            ? `Hundradelar hamnar på andra decimalplatsen. Använd den parallella tallinjen nedan för att läsa av decimaltalet rakt under bråket och försök igen!`
+            : `Använd den parallella tallinjen nedan för att läsa av decimaltalet rakt under bråket och försök igen!`;
+          recordWrongAttempt(tip);
+          requestAnimationFrame(() => {
+            const input = document.getElementById("p4DecInput");
+            if (input) {
+              input.focus();
+              input.select();
+            }
+          });
+        }
+      }
+
+      // Phase 5 Slot Interactions & Submit (Storleksordning)
+      function pickPoolCard(itemIdx) {
+        if (isScreenLocked() || state.answered) return;
+        if (state.orderSlots.includes(itemIdx)) return;
+        const emptySlot = state.orderSlots.indexOf(null);
+        if (emptySlot === -1) return;
+        state.orderSlots[emptySlot] = itemIdx;
+        state.inlineWarning = "";
+        render();
+      }
+
+      function removeSlotCard(slotIdx) {
+        if (isScreenLocked() || state.answered) return;
+        if (state.orderSlots[slotIdx] === null) return;
+        state.orderSlots[slotIdx] = null;
+        state.inlineWarning = "";
+        render();
+      }
+
+      function clearOrderSlots() {
+        if (isScreenLocked() || state.answered) return;
+        state.orderSlots = [null, null, null, null];
+        state.inlineWarning = "";
+        render();
+      }
+
+      function submitPhase5() {
+        if (isScreenLocked() || state.answered) return;
+        if (state.orderSlots.includes(null)) {
+          state.inlineWarning = "Placera ut alla fyra bråk i rutorna innan du kontrollerar.";
+          render();
+          return;
+        }
+
+        const q = getCurrentQuestion(4);
+        const chosenItems = state.orderSlots.map((idx) => q.items[idx]);
+        const sortedItems = [...q.items].sort((a, b) => a.num / a.den - b.num / b.den);
+
+        let isCorrect = true;
+        for (let i = 0; i < 4; i++) {
+          if (chosenItems[i].num !== sortedItems[i].num || chosenItems[i].den !== sortedItems[i].den) {
+            isCorrect = false;
+            break;
+          }
+        }
+
+        if (isCorrect) {
+          const orderedHtml = sortedItems
+            .map((f) => renderFrac(f.num, f.den))
+            .join(" &nbsp;&lt;&nbsp; ");
+          const msg = `Rätt storleksordning (minst först): ${orderedHtml}. ${q.hint}`;
+          recordCorrectOutcome(msg);
+        } else {
+          const tip = `Ordningen stämmer inte riktigt ännu. ${q.hint} Klicka på en ruta för att ändra ordningen och försök igen!`;
+          recordWrongAttempt(tip);
+        }
+      }
+
+      function resetAllPractice() {
+        if (isScreenLocked()) return;
+        state.activePhase = 0;
+        state.scores = [0, 0, 0, 0, 0];
+        state.completed = [false, false, false, false, false];
+        state.currentQuestions = [null, null, null, null, null];
+        state.subtypeDecks = [[], [], [], [], []];
+        state.subtypeHistory = [[], [], [], [], []];
+        state.allFinished = false;
+        state.totalAttempts = 0;
+        state.totalCorrect = 0;
+        state.consecutiveMistakes = 0;
+        initQuestionState();
+        render();
+        focusPrimaryInput();
+      }
+
+      /* ========================================================================
+         7. UI RENDERING
+         ======================================================================== */
+      function renderTopBar() {
+        const nav = document.getElementById("stepperNav");
+
+        const lockSvg = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>`;
+        const checkSvg = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+
+        nav.innerHTML = PHASE_META.map((meta, idx) => {
+          const unlocked = isPhaseUnlocked(idx);
+          const isDone = state.completed[idx];
+          const isActive = !state.allFinished && state.activePhase === idx;
+
+          let classes = "phase-tab";
+          if (isActive) classes += " active";
+          if (isDone) classes += " completed";
+
+          let icon = "";
+          if (isDone) icon = checkSvg;
+          else if (!unlocked) icon = lockSvg;
+
+          return `
+            <button
+              type="button"
+              class="${classes}"
+              data-phase-tab="${idx}"
+              ${!unlocked ? "disabled" : ""}
+              aria-current="${isActive ? "step" : "false"}"
+            >
+              ${icon}
+              <span>${meta.shortName}</span>
+              <span class="tab-score-badge">${state.scores[idx]}/${TARGET_SCORE}</span>
+            </button>
+          `;
+        }).join("");
+
+        nav.querySelectorAll("[data-phase-tab]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            switchPhase(Number(btn.getAttribute("data-phase-tab")));
+          });
+        });
+      }
+
+      function renderFeedbackBlock() {
+        if (!state.answered) {
+          return state.wrongAttemptBanner || "";
+        }
+
+        const p = state.activePhase;
+        const phaseDone = state.scores[p] >= TARGET_SCORE;
+        const deltaText = state.lastDelta === 1 ? "+1 poäng" : "0 poäng";
+
+        let nextBtnText = "Nästa fråga →";
+        let nextBtnClass = "btn btn-primary";
+        if (phaseDone) {
+          nextBtnClass = "btn btn-success";
+          nextBtnText = p < 4 ? "Nästa fas →" : "Se slutresultat →";
+        }
+
+        return `
+          <div class="feedback-panel success" role="status" aria-live="polite">
+            <div class="feedback-header">
+              <span>Rätt svar!</span>
+              <span class="points-delta">${deltaText}</span>
+            </div>
+            <div class="feedback-body">${state.feedbackHtml}</div>
+          </div>
+          <div class="action-row">
+            <button type="button" class="${nextBtnClass}" id="nextQuestionBtn">${nextBtnText}</button>
+          </div>
+        `;
+      }
+
+      function renderCompletionScreen() {
+        const accuracy = state.totalAttempts > 0
+          ? Math.round((state.totalCorrect / state.totalAttempts) * 100)
+          : 100;
+
+        return `
+          <div class="completion-screen">
+            <div class="trophy-circle" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+                <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+                <path d="M4 22h16"></path>
+                <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+                <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+                <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+              </svg>
+            </div>
+            <h2>Alla 5 faser klara!</h2>
+            <p>Bra jobbat! Du har repeterat alla fem moment inom bråk och decimalform.</p>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="stat-value">5 av 5</div>
+                <div class="stat-label">Avklarade faser</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">${state.totalCorrect}</div>
+                <div class="stat-label">Rätta svar totalt</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value">${accuracy}%</div>
+                <div class="stat-label">Träffsäkerhet</div>
+              </div>
+            </div>
+
+            <ul class="mastered-list">
+              <li>✓ Avläsa och skriva andel av figur i bråkform</li>
+              <li>✓ Jämföra bråk med ${renderFrac(1, 2)} och 1</li>
+              <li>✓ Omvandla mellan bråkform och blandad form</li>
+              <li>✓ Omvandla bråk och blandad form till decimalform</li>
+              <li>✓ Sortera bråk i storleksordning (minst först)</li>
+            </ul>
+
+            <button type="button" class="btn btn-primary" id="restartAllBtn">Träna igen från början</button>
+          </div>
+        `;
+      }
+
+      function renderPhaseContent() {
+        const p = state.activePhase;
+        const meta = PHASE_META[p];
+        const q = getCurrentQuestion(p);
+        const currentScore = state.scores[p];
+        const pipsHtml = [0, 1, 2, 3, 4]
+          .map((i) => `<span class="pip ${i < currentScore ? "filled" : ""}"></span>`)
+          .join("");
+
+        let tierTagHtml = "";
+        if (q && q.tierLabel) {
+          tierTagHtml = `<span class="tier-badge">${q.tierLabel}</span>`;
+        } else if (p === 1) {
+          tierTagHtml = `<span class="tier-badge">${currentScore < 2 ? "Steg 1: Jämna nämnare" : "Steg 2: Udda nämnare"}</span>`;
+        }
+
+        let bodyHtml = "";
+
+        if (p === 0) {
+          // Phase 1: Two-column layout (Diagram left, question & inputs right)
+          bodyHtml = `
+            <div class="two-col-layout">
+              <div class="diagram-col">
+                ${buildShapeSvg(q)}
+              </div>
+              <div class="interaction-col">
+                <p class="question-prompt">Hur stor andel av figuren är färgad? Svara i bråkform.</p>
+                <div class="math-equation-row">
+                  <div class="frac-input-stack">
+                    <span class="input-hint-label">Täljare</span>
+                    <input type="number" inputmode="numeric" min="0" step="1" class="num-input" id="p1NumInput" value="${state.p1DraftNum}" data-autofocus="true" aria-label="Täljare" ${state.answered ? "disabled" : ""} />
+                    <div class="frac-input-bar"></div>
+                    <input type="number" inputmode="numeric" min="1" step="1" class="num-input" id="p1DenInput" value="${state.p1DraftDen}" aria-label="Nämnare" ${state.answered ? "disabled" : ""} />
+                    <span class="input-hint-label">Nämnare</span>
+                  </div>
+                </div>
+                ${state.inlineWarning ? `<p class="inline-error-msg">${state.inlineWarning}</p>` : ""}
+                ${!state.answered ? `
+                  <div class="action-row">
+                    <button type="button" class="btn btn-primary" id="submitBtn">Kontrollera</button>
+                  </div>
+                ` : ""}
+                ${renderFeedbackBlock()}
+              </div>
+            </div>
+          `;
+        } else if (p === 1) {
+          // Phase 2: Jämför
+          const options = [
+            { id: "less_half", label: `&lt; ${renderFrac(1, 2, "frac-md")}` },
+            { id: "equal_half", label: `= ${renderFrac(1, 2, "frac-md")}` },
+            { id: "between_half_one", label: `${renderFrac(1, 2, "frac-md")} &lt; ? &lt; 1` },
+            { id: "greater_one", label: `&gt; 1` }
+          ];
+
+          const buttonsHtml = options.map((opt) => {
+            let cls = "mc-btn";
+            const isWrongTried = state.wrongMcOptions.includes(opt.id);
+            if (state.answered && opt.id === q.cat) {
+              cls += " correct-choice";
+            } else if (isWrongTried) {
+              cls += " wrong-choice";
+            }
+            const isDisabled = state.answered || isWrongTried;
+            return `
+              <button type="button" class="${cls}" data-mc-opt="${opt.id}" ${isDisabled ? "disabled" : ""}>
+                ${opt.label}
+              </button>
+            `;
+          }).join("");
+
+          bodyHtml = `
+            <p class="question-prompt">Var hör bråket hemma? Välj rätt alternativ.</p>
+            <div class="featured-fraction-box">${renderFrac(q.num, q.den, "frac-lg")}</div>
+            <div class="mc-row">${buttonsHtml}</div>
+            ${renderFeedbackBlock()}
+          `;
+        } else if (p === 2) {
+          // Phase 3: Blandad form <-> Bråkform + Visa hjälpmedel button
+          const helpBtnLabel = state.showPhase3Help ? "Dölj hjälpmedel" : "Visa hjälpmedel";
+          const helpDiagramHtml = state.showPhase3Help
+            ? `
+              <div class="help-aid-box phase3-aid" role="region" aria-label="Hjälpmedel: Hela och bråkdelar">
+                <div class="help-aid-header">
+                  <span>Hjälpmedel</span>
+                  <span>Hela cirklar + bråkdel som blir över</span>
+                </div>
+                ${buildMixedDiagramSvg(q.num, q.den)}
+                <div class="help-aid-caption">
+                  Varje hel cirkel har ${q.den} delar: <strong>${q.whole}</strong> hela cirklar (${q.whole * q.den} delar) och <strong>${q.rem}</strong> delar över = ${q.num} delar totalt.
+                </div>
+              </div>
+            `
+            : "";
+
+          if (q.mode === "to_mixed") {
+            bodyHtml = `
+              <p class="question-prompt">Skriv bråket i blandad form.</p>
+              <div class="math-equation-row">
+                ${renderFrac(q.num, q.den, "frac-lg")}
+                <span class="equals-sign">=</span>
+                <div class="mixed-input-wrap">
+                  <div class="frac-input-stack">
+                    <span class="input-hint-label">Heltal</span>
+                    <input type="number" inputmode="numeric" min="1" step="1" class="num-input whole-input" id="p3WholeInput" value="${state.p3DraftWhole}" data-autofocus="true" aria-label="Heltal" ${state.answered ? "disabled" : ""} />
+                  </div>
+                  <div class="frac-input-stack">
+                    <span class="input-hint-label">Täljare</span>
+                    <input type="number" inputmode="numeric" min="1" step="1" class="num-input" id="p3NumInput" value="${state.p3DraftNum}" aria-label="Täljare" ${state.answered ? "disabled" : ""} />
+                    <div class="frac-input-bar"></div>
+                    <input type="number" inputmode="numeric" min="2" step="1" class="num-input" id="p3DenInput" value="${state.p3DraftDen}" aria-label="Nämnare" ${state.answered ? "disabled" : ""} />
+                    <span class="input-hint-label">Nämnare</span>
+                  </div>
+                </div>
+              </div>
+              ${state.inlineWarning ? `<p class="inline-error-msg">${state.inlineWarning}</p>` : ""}
+              ${!state.answered ? `
+                <div class="action-row">
+                  <button type="button" class="btn btn-help ${state.showPhase3Help ? "active-help" : ""}" id="toggleHelpBtn">${helpBtnLabel}</button>
+                  <button type="button" class="btn btn-primary" id="submitBtn">Kontrollera</button>
+                </div>
+              ` : ""}
+              ${helpDiagramHtml}
+              ${renderFeedbackBlock()}
+            `;
+          } else {
+            // mode === "to_improper" (Blandad form -> Bråkform)
+            bodyHtml = `
+              <p class="question-prompt">Skriv talet i bråkform.</p>
+              <div class="math-equation-row">
+                ${renderMixed(q.whole, q.rem, q.den, "frac-lg")}
+                <span class="equals-sign">=</span>
+                <div class="mixed-input-wrap">
+                  <div class="frac-input-stack">
+                    <span class="input-hint-label">Täljare</span>
+                    <input type="number" inputmode="numeric" min="1" step="1" class="num-input" id="p3ImpNumInput" value="${state.p3DraftImpNum}" data-autofocus="true" aria-label="Täljare" ${state.answered ? "disabled" : ""} />
+                    <div class="frac-input-bar"></div>
+                    <input type="number" inputmode="numeric" min="2" step="1" class="num-input" id="p3ImpDenInput" value="${state.p3DraftImpDen}" aria-label="Nämnare" ${state.answered ? "disabled" : ""} />
+                    <span class="input-hint-label">Nämnare</span>
+                  </div>
+                </div>
+              </div>
+              ${state.inlineWarning ? `<p class="inline-error-msg">${state.inlineWarning}</p>` : ""}
+              ${!state.answered ? `
+                <div class="action-row">
+                  <button type="button" class="btn btn-help ${state.showPhase3Help ? "active-help" : ""}" id="toggleHelpBtn">${helpBtnLabel}</button>
+                  <button type="button" class="btn btn-primary" id="submitBtn">Kontrollera</button>
+                </div>
+              ` : ""}
+              ${helpDiagramHtml}
+              ${renderFeedbackBlock()}
+            `;
+          }
+        } else if (p === 3) {
+          // Phase 4: Decimalform + Visa hjälpmedel button
+          const promptExpr = q.whole > 0
+            ? renderMixed(q.whole, q.num, q.den, "frac-lg")
+            : renderFrac(q.num, q.den, "frac-lg");
+
+          const helpBtnLabel = state.showPhase4Help ? "Dölj hjälpmedel" : "Visa hjälpmedel";
+          const helpNumberLineHtml = state.showPhase4Help
+            ? `
+              <div class="help-aid-box phase4-aid" role="region" aria-label="Hjälpmedel: Tallinje">
+                <div class="help-aid-header">
+                  <span>Hjälpmedel: Tallinje</span>
+                  <span>Läs av motsvarande decimaltal rakt under markeringen</span>
+                </div>
+                ${buildParallelNumberLineSvg(q)}
+              </div>
+            `
+            : "";
+
+          bodyHtml = `
+            <p class="question-prompt">Skriv bråket i decimalform.</p>
+            <div class="math-equation-row">
+              ${promptExpr}
+              <span class="equals-sign">=</span>
+              <input
+                type="text"
+                inputmode="decimal"
+                autocomplete="off"
+                placeholder=""
+                class="num-input decimal-input"
+                id="p4DecInput"
+                value="${state.p4DraftDec}"
+                data-autofocus="true"
+                aria-label="Svar i decimalform"
+                ${state.answered ? "disabled" : ""}
+              />
+            </div>
+            ${state.inlineWarning ? `<p class="inline-error-msg">${state.inlineWarning}</p>` : ""}
+            ${!state.answered ? `
+              <div class="action-row">
+                <button type="button" class="btn btn-help ${state.showPhase4Help ? "active-help" : ""}" id="toggleHelpBtn">${helpBtnLabel}</button>
+                <button type="button" class="btn btn-primary" id="submitBtn">Kontrollera</button>
+              </div>
+            ` : ""}
+            ${helpNumberLineHtml}
+            ${renderFeedbackBlock()}
+          `;
+        } else if (p === 4) {
+          // Phase 5: Storleksordning (same_den -> same_num -> mixed_bench)
+          const slotCaptions = ["Minst", "2", "3", "Störst"];
+          const slotsHtml = slotCaptions.map((cap, sIdx) => {
+            const itemIdx = state.orderSlots[sIdx];
+            const isFilled = itemIdx !== null;
+            const fracHtml = isFilled
+              ? renderFrac(q.items[itemIdx].num, q.items[itemIdx].den, "frac-md")
+              : `<span class="slot-placeholder">?</span>`;
+
+            return `
+              <button
+                type="button"
+                class="order-slot ${isFilled ? "filled" : ""} ${state.answered ? "locked" : ""}"
+                data-slot-idx="${sIdx}"
+                ${state.answered || !isFilled ? "disabled" : ""}
+                aria-label="Plats ${cap}"
+              >
+                <span class="slot-caption">${cap}</span>
+                <span class="slot-value">${fracHtml}</span>
+              </button>
+            `;
+          }).join("");
+
+          const poolHtml = state.shuffledPoolOrder.map((itemIdx) => {
+            const item = q.items[itemIdx];
+            const isUsed = state.orderSlots.includes(itemIdx);
+            return `
+              <button
+                type="button"
+                class="pool-card ${isUsed ? "used" : ""}"
+                data-pool-idx="${itemIdx}"
+                ${state.answered || isUsed ? "disabled" : ""}
+              >
+                ${renderFrac(item.num, item.den, "frac-md")}
+              </button>
+            `;
+          }).join("");
+
+          const allFilled = !state.orderSlots.includes(null);
+
+          bodyHtml = `
+            <p class="question-prompt">Skriv bråken i storleksordning med det minsta först.</p>
+            <div class="ordering-section">
+              <div>
+                <div class="ordering-sub-label">Din ordning (klicka på en ruta för att ångra)</div>
+                <div class="slots-grid">${slotsHtml}</div>
+              </div>
+              <div>
+                <div class="ordering-sub-label">Klicka på bråken i ordning från minst till störst</div>
+                <div class="pool-grid">${poolHtml}</div>
+              </div>
+            </div>
+            ${state.inlineWarning ? `<p class="inline-error-msg">${state.inlineWarning}</p>` : ""}
+            ${!state.answered ? `
+              <div class="action-row">
+                <button type="button" class="btn btn-secondary" id="clearOrderBtn">Rensa</button>
+                <button type="button" class="btn btn-primary" id="submitBtn" ${!allFilled ? "disabled" : ""}>Kontrollera</button>
+              </div>
+            ` : ""}
+            ${renderFeedbackBlock()}
+          `;
+        }
+
+        return `
+          <div class="phase-subbar">
+            <div class="phase-title-group">
+              <h2 class="phase-title">${meta.fullTitle}</h2>
+              ${tierTagHtml}
+            </div>
+            <div class="score-indicator">
+              <span>Poäng: ${currentScore}/${TARGET_SCORE}</span>
+              <span class="score-pips" aria-hidden="true">${pipsHtml}</span>
+            </div>
+          </div>
+          ${bodyHtml}
+        `;
+      }
+
+      function render() {
+        renderTopBar();
+        const card = document.getElementById("mainCard");
+        const teacherBadge = document.getElementById("teacherBadge");
+
+        if (state.teacherMode) {
+          teacherBadge.classList.add("visible");
+        } else {
+          teacherBadge.classList.remove("visible");
+        }
+
+        if (state.allFinished) {
+          card.innerHTML = renderCompletionScreen();
+          const restartBtn = document.getElementById("restartAllBtn");
+          if (restartBtn) {
+            restartBtn.addEventListener("click", resetAllPractice);
+          }
+          return;
+        }
+
+        card.innerHTML = renderPhaseContent();
+        attachPhaseEventListeners();
+      }
+
+      function attachPhaseEventListeners() {
+        const p = state.activePhase;
+
+        const submitBtn = document.getElementById("submitBtn");
+        if (submitBtn) {
+          submitBtn.addEventListener("click", () => {
+            if (p === 0) submitPhase1();
+            else if (p === 2) submitPhase3();
+            else if (p === 3) submitPhase4();
+            else if (p === 4) submitPhase5();
+          });
+        }
+
+        const toggleHelpBtn = document.getElementById("toggleHelpBtn");
+        if (toggleHelpBtn) {
+          toggleHelpBtn.addEventListener("click", () => {
+            if (p === 2) togglePhase3Help();
+            else if (p === 3) togglePhase4Help();
+          });
+        }
+
+        const nextBtn = document.getElementById("nextQuestionBtn");
+        if (nextBtn) {
+          nextBtn.addEventListener("click", advanceQuestion);
+        }
+
+        if (p === 1) {
+          document.querySelectorAll("[data-mc-opt]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              submitPhase2(btn.getAttribute("data-mc-opt"));
+            });
+          });
+        }
+
+        if (p === 4) {
+          document.querySelectorAll("[data-pool-idx]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              pickPoolCard(Number(btn.getAttribute("data-pool-idx")));
+            });
+          });
+
+          document.querySelectorAll("[data-slot-idx]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              removeSlotCard(Number(btn.getAttribute("data-slot-idx")));
+            });
+          });
+
+          const clearBtn = document.getElementById("clearOrderBtn");
+          if (clearBtn) {
+            clearBtn.addEventListener("click", clearOrderSlots);
+          }
+        }
+      }
+
+      /* ========================================================================
+         8. KEYBOARD HANDLING (ENTER + SHIFT+L TEACHER MODE + SHIFT+F SKIP)
+         ======================================================================== */
+      document.getElementById("teacherUnlockBtn").addEventListener("click", unlockScreen);
+
+      document.addEventListener("keydown", (e) => {
+        // Teacher shortcut: Shift + L unlocks screen if locked, or toggles teacher mode
+        if (e.shiftKey && e.key.toLowerCase() === "l") {
+          e.preventDefault();
+          if (isScreenLocked()) {
+            unlockScreen();
+            return;
+          }
+          state.teacherMode = !state.teacherMode;
+          render();
+          return;
+        }
+
+        if (isScreenLocked()) {
+          e.preventDefault();
+          return;
+        }
+
+        // Hidden skip shortcut: Shift + F skips to next question without changing score
+        if (e.shiftKey && e.key.toLowerCase() === "f") {
+          e.preventDefault();
+          skipQuestionSilently();
+          return;
+        }
+
+        // Enter key submits unanswered prompt or advances when answered
+        if (e.key === "Enter" && !state.allFinished) {
+          if (state.answered) {
+            e.preventDefault();
+            advanceQuestion();
+          } else {
+            const p = state.activePhase;
+            if (p === 0 || p === 2 || p === 3 || p === 4) {
+              const activeId = document.activeElement ? document.activeElement.id : "";
+              if (activeId === "clearOrderBtn" || activeId === "toggleHelpBtn") {
+                return;
+              }
+              e.preventDefault();
+              if (p === 0) submitPhase1();
+              else if (p === 2) submitPhase3();
+              else if (p === 3) submitPhase4();
+              else if (p === 4) submitPhase5();
+            }
+          }
+        }
+
+        // Quick 1-4 keys for Phase 2 single-row choices
+        if (!state.answered && !state.allFinished && state.activePhase === 1) {
+          const map = { "1": "less_half", "2": "equal_half", "3": "between_half_one", "4": "greater_one" };
+          if (map[e.key]) {
+            e.preventDefault();
+            submitPhase2(map[e.key]);
+          }
+        }
+      });
+
+      /* ========================================================================
+         9. INITIALIZE APPLICATION
+         ======================================================================== */
+      initQuestionState();
+      render();
+      focusPrimaryInput();
+    })();
+  </script>
+</body>
+</html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="a4f070e4-ab3e-47e5-9f10-90507d34f9ed" data-app-host="app.netlify.com" data-account-tier="free"></script>
